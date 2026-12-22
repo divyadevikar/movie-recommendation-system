@@ -1,0 +1,156 @@
+# CONTENT-BASED MOVIE RECOMMENDATION SYSTEM
+
+## 1. Introduction
+
+The objective of this project is to develop a Content-Based Movie Recommendation System that suggests movies based on their descriptions, genres, keywords, cast, and director.
+
+The system uses Natural Language Processing techniques, CountVectorizer, and Cosine Similarity to identify movies with similar content.
+
+## 2. Project Objective
+
+- Build a content-based movie recommendation engine.
+- Process and clean movie metadata.
+- Combine relevant features into a single tags column.
+- Convert text into numerical vectors.
+- Calculate similarity between movies.
+- Recommend the top 5 similar movies.
+- Develop an interactive Streamlit application.
+
+## 3. Dataset Description
+
+**Dataset:** TMDB 5000 Movie Dataset  
+**Source:** Kaggle
+
+The project uses two CSV files:
+
+1. tmdb_5000_movies.csv
+2. tmdb_5000_credits.csv
+
+The datasets contain movie information such as titles, overviews, genres, keywords, cast, and crew.
+
+After merging and preprocessing, the final dataset contained 4,806 movies.
+
+## 4. Tools and Technologies
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- CountVectorizer
+- Cosine Similarity
+- Streamlit
+- Pickle
+- Jupyter Notebook
+
+## 5. Data Cleaning and Preprocessing
+
+The following preprocessing operations were performed:
+
+- Merged movie and credits datasets using the movie title.
+- Selected relevant columns.
+- Converted genres and keywords into readable lists.
+- Extracted the top three cast members.
+- Extracted director names from crew information.
+- Handled missing values.
+- Converted overview text into a list of words.
+- Combined overview, genres, keywords, cast, and director into a single tags column.
+- Converted text into lowercase.
+- Removed punctuation and special characters.
+
+## 6. Feature Engineering
+
+A new column named `tags` was created by combining:
+
+- Overview
+- Genres
+- Keywords
+- Cast
+- Director
+
+This combined text represents the content of each movie and is used to identify similar movies.
+
+## 7. Text Vectorization
+
+CountVectorizer from Scikit-learn was used to convert the combined movie tags into numerical vectors.
+
+Configuration:
+- Maximum features: 5000
+- Stop words: English
+
+The resulting vectors represent the textual features of each movie.
+
+## 8. Cosine Similarity
+
+Cosine Similarity was used to measure similarity between movie vectors.
+
+The generated similarity matrix had the dimensions:
+
+**4806 × 4806**
+
+Each movie was compared with every other movie to calculate similarity scores.
+
+## 9. Recommendation Logic
+
+A function named `recommend(title)` was developed.
+
+The function:
+1. Accepts a movie title as input.
+2. Finds the movie's index.
+3. Retrieves its similarity scores.
+4. Sorts movies by similarity.
+5. Returns the top five similar movies.
+
+## 10. Model Serialization
+
+The following files were saved using Pickle:
+
+- count_vectorizer.pkl
+- similarity.pkl
+- movie_data.pkl
+
+These files allow the recommendation system to load previously generated models without repeating the entire training and similarity calculation process.
+
+## 11. Streamlit Application
+
+An interactive Streamlit application was developed.
+
+Application features:
+- Movie selection dropdown.
+- Recommendation button.
+- Display of five recommended movies.
+- Simple and user-friendly interface.
+
+A screenshot of the application is included in the project outputs folder.
+
+## 12. Testing
+
+The recommendation system was tested using different movie titles, including:
+
+- Avatar
+- Titanic
+- The Dark Knight
+
+The system successfully generated five movie recommendations for valid movie titles.
+
+## 13. Conclusion
+
+The project successfully demonstrates a content-based movie recommendation approach using movie metadata.
+
+By combining text preprocessing, CountVectorizer, and Cosine Similarity, the system identifies movies with similar content and recommends relevant titles.
+
+The Streamlit application provides an interactive interface for users to explore movie recommendations.
+
+## 14. Deliverables
+
+1. Jupyter Notebook containing the complete recommendation logic.
+2. Pickled CountVectorizer model.
+3. Pickled similarity matrix.
+4. Pickled movie data.
+5. Streamlit application.
+6. Application screenshot.
+7. Requirements file.
+8. Project documentation.
+
+## Author
+
+**Hridhaan Singh Dhamani**
